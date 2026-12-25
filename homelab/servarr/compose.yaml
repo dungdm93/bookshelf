@@ -176,31 +176,6 @@ services:
     volumes:
       - flaresolver_config:/config
 
-  ###############################################
-  # JELLYFIN - Media Server
-  ###############################################
-  jellyfin:
-    <<: *common
-    image: lscr.io/linuxserver/jellyfin:10.11.8
-    container_name: jellyfin
-    environment:
-      # Sideload DOCKER_MODS: linuxserver/mods:jellyfin-opencl-intel
-      DOCKER_MODS: jellyfin-opencl-intel
-      DOCKER_MODS_SIDELOAD: true
-      DOCKER_MODS_DEBUG: true
-    devices:
-      - /dev/dri:/dev/dri
-    volumes:
-      - jellyfin_config:/config
-      - jellyfin_cache:/cache
-      - media_data:/data
-      # Using OCI image: https://github.com/moby/moby/pull/48798
-      - type: image
-        source: lscr.io/linuxserver/mods:jellyfin-opencl-intel
-        target: /mods/jellyfin-opencl-intel
-    ports:
-      - 8096:8096 # HTTP WebUI
-
 volumes:
   media_data:
   radarr_config:
@@ -215,9 +190,7 @@ volumes:
   profilarr_config:
   qbittorrent_config:
   flaresolver_config:
-  jellyfin_config:
-  jellyfin_cache:
 
 networks:
   default:
-    name: arrstack
+    name: homelab

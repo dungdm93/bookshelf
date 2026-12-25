@@ -1,0 +1,33 @@
+services:
+  jellyfin:
+    # https://github.com/linuxserver/docker-jellyfin/pkgs/container/jellyfin
+    image: lscr.io/linuxserver/jellyfin:12.4ubu2604-ls65
+    container_name: jellyfin
+    environment:
+      # Sideload DOCKER_MODS: linuxserver/mods:jellyfin-opencl-intel
+      DOCKER_MODS: jellyfin-opencl-intel
+      DOCKER_MODS_SIDELOAD: true
+      DOCKER_MODS_DEBUG: true
+    devices:
+      - /dev/dri:/dev/dri
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - jellyfin_data:/data
+      # Using OCI image: https://github.com/moby/moby/pull/48798
+      - type: image
+        source: lscr.io/linuxserver/mods:jellyfin-opencl-intel
+        target: /mods/jellyfin-opencl-intel
+    ports:
+      - 8096:8096 # HTTP WebUI
+
+volumes:
+  jellyfin_config:
+  jellyfin_cache:
+  jellyfin_data:
+    external: true
+    name: homelab_media
+
+networks:
+  default:
+    name: homelab
