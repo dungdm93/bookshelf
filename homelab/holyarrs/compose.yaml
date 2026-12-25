@@ -1,0 +1,23 @@
+services:
+  holyarrs:
+    image: holyarrs/holyarrs:1.4.14
+    # container_name: holyarrs
+    # restart: unless-stopped
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: UTC
+    volumes:
+      - holyarrs_config:/config
+      - holyarrs_data:/data
+    ports:
+      - 6262:6262
+
+volumes:
+  holyarrs_config:
+  holyarrs_data:
+    name: homelab_media
+
+networks:
+  default:
+    name: homelab
