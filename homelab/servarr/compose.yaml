@@ -149,23 +149,6 @@ services:
     volumes:
       - profilarr_config:/config
 
-  ###############################################
-  # QBITTORRENT - Downloader
-  ###############################################
-  qbittorrent:
-    <<: *common
-    image: lscr.io/linuxserver/qbittorrent:5.2.0
-    container_name: qbittorrent
-    environment:
-      - WEBUI_PORT=8080
-      - TORRENTING_PORT=6881
-    ports:
-      - 8080:8080
-      # - 6881:6881/tcp
-      # - 6881:6881/udp
-    volumes:
-      - qbittorrent_config:/config
-      - media_data:/data
 
   flaresolverr:
     <<: *common
@@ -188,7 +171,6 @@ volumes:
   bazarr_config:
   seerr_config:
   profilarr_config:
-  qbittorrent_config:
   flaresolver_config:
 
 networks:

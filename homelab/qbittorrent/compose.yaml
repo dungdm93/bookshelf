@@ -1,0 +1,23 @@
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.3.2
+    container_name: qbittorrent
+    environment:
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=6881
+    ports:
+      - 8080:8080
+      # - 6881:6881/tcp
+      # - 6881:6881/udp
+    volumes:
+      - qbittorrent_config:/config
+      - qbittorrent_data:/data
+
+volumes:
+  qbittorrent_config:
+  qbittorrent_data:
+    name: homelab_media
+
+networks:
+  default:
+    name: homelab
