@@ -1,0 +1,25 @@
+services:
+  # https://github.com/Piwqust/BoltTorrent/blob/v2.8.2/docker/compose.vpn.yaml
+  bolttorrent:
+    image: ghcr.io/piwqust/bolttorrent:2.8
+    container_name: bolttorrent
+    user: "1000:1000"
+    environment:
+      TZ: UTC
+      BOLTTORRENT_UMASK: "022"
+    ports:
+      - 8080:8080
+      # - 51413:51413/tcp
+      # - 51413:51413/udp
+    volumes:
+      - bolttorrent_config:/config
+      - bolttorrent_data:/data
+
+volumes:
+  bolttorrent_config:
+  bolttorrent_data:
+    name: homelab_media
+
+networks:
+  default:
+    name: homelab
